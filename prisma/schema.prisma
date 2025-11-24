@@ -1,0 +1,33 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client"
+  output   = "../app/generated/prisma"
+}
+
+datasource db {
+  provider = "sqlite"
+}
+
+model ChartAnalysis {
+  id            String   @id @default(cuid())
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  // Image metadata
+  fileName      String
+  fileSize      Int
+  imageUrl      String?  // Optional: store uploaded image path/url
+
+  // Analysis results
+  bias          String
+  setup         String
+  action        String
+  invalidations String   // Store as JSON string
+  notes         String?
+
+  // Metadata
+  aiModel       String   @default("gpt-4-vision-preview")
+  processingTime Int?    // milliseconds
+}
